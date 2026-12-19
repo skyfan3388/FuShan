@@ -1,279 +1,307 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>河口湖拍照與美食地圖</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f6f6;color:#233d43;font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif}
-main{max-width:1150px;margin:auto;padding:20px}
-h1{font-size:25px;margin:0 0 8px}
-.intro{font-size:14px;line-height:1.8;color:#61747a;margin:0}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;align-items:center}
-button{font:inherit;cursor:pointer}
-.filter{border:1px solid #cbdad9;background:white;color:#35575b;padding:9px 13px;border-radius:20px}
-.filter.active{background:#176b68;color:white;border-color:#176b68}
-.status{font-size:12px;color:#687c80;margin:8px 0}
-#map{height:470px;border-radius:16px;background:#dce9e8;z-index:0;border:1px solid #d2dfdf}
-.legend{font-size:12px;line-height:1.8;margin:10px 0;color:#65797d}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
-.card{background:white;border:1px solid #dce6e5;border-radius:14px;padding:17px}
-.cardtop{display:flex;gap:11px;align-items:flex-start;margin-bottom:10px}
-.badge{width:32px;height:32px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:white;background:#167772;font-weight:700}
-.card.autumn .badge{background:#b56b35}
-.card.extra .badge{background:#65569c}
-.title{padding:0;background:none;border:0;text-align:left;color:#233d43;font-weight:700;font-size:17px;line-height:1.5}
-.title:hover{text-decoration:underline}
-.label{font-size:12px;color:#167772;margin-top:3px}
-.section{font-size:13px;line-height:1.8;margin:10px 0}
-.section strong{color:#38565b}
-.food{background:#fbf6ed;padding:11px 12px;border-radius:9px;margin-top:10px}
-.foodhead{font-size:13px;font-weight:700;color:#825c2b;margin-bottom:7px}
-.fooditem{font-size:13px;line-height:1.7;margin:7px 0}
-.fooditem p{margin:2px 0;color:#6e7067}
-a{color:#116e77;text-decoration:none}
-a:hover{text-decoration:underline}
-.spotlink{display:inline-block;font-size:13px;margin-top:8px}
-.marker{border-radius:50%;border:3px solid white;background:#167772;box-shadow:0 2px 7px #0005;display:grid;place-items:center;color:white;font-size:15px;font-weight:700}
-.marker.autumn{background:#b56b35}
-.marker.extra{background:#65569c}
-.pop{font-size:13px;line-height:1.7}
-.pop h3{font-size:16px;margin:0 0 8px}
-.pop p{margin:7px 0}
-.pop .rest{border-top:1px solid #e4e9e7;padding-top:8px}
-footer{font-size:12px;line-height:1.9;color:#718286;margin-top:17px}
-@media(max-width:650px){
-main{padding:13px}
-h1{font-size:22px}
-#map{height:370px}
-.grid{grid-template-columns:1fr}
-.card{padding:14px}
-.filter{font-size:13px;padding:8px 11px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102822">
+  <title>以訛傳訛｜富山柔道會聖誕抽題</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(ellipse at top, #26594a, #102822 75%);
+      color: #fff9ec;
+      font-family: system-ui, "PingFang HK", "Microsoft JhengHei", sans-serif;
+    }
+
+    main { width: min(100%, 650px); text-align: center; }
+
+    .club {
+      margin: 0 0 8px;
+      color: #f5d797;
+      font-size: .9rem;
+      letter-spacing: .08em;
+    }
+
+    h1 { margin: 0; font-size: clamp(2.5rem, 9vw, 4.5rem); }
+    .intro { margin: 8px 0 20px; color: #dcebe2; }
+
+    .picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    label { font-weight: 700; }
+
+    select {
+      width: min(100%, 240px);
+      min-height: 46px;
+      padding: 8px 12px;
+      border: 2px solid #e8ce97;
+      border-radius: 12px;
+      background: #fff9ec;
+      color: #162e26;
+      font: inherit;
+    }
+
+    .card {
+      min-height: 210px;
+      padding: 24px 16px;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 14px;
+      border: 2px solid #e8ce97;
+      border-radius: 24px;
+      background: #fff9ec;
+      color: #162e26;
+      box-shadow: 0 14px 35px #0004;
+    }
+
+    .badge {
+      margin: 0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #e3eee6;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .card[data-level="advanced"] .badge {
+      background: #f5dfdc;
+      color: #812e35;
+    }
+
+    .question {
+      margin: 0;
+      font-size: clamp(1.65rem, 6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 68px;
+      padding: 10px 8px;
+      border: 1px solid #ffffff50;
+      border-radius: 16px;
+      background: #246448;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button[data-level="advanced"] { background: #9b3541; }
+    button:hover { filter: brightness(1.15); }
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid #f5d797;
+      outline-offset: 3px;
+    }
+
+    button strong { display: block; font-size: 1.3rem; }
+    button small { display: block; margin-top: 3px; }
+    .hint { margin: 16px 0 0; color: #dcebe2; font-size: .9rem; }
+  </style>
 </head>
 <body>
-<main>
-<h1>河口湖｜拍照 × 美食地圖</h1>
-<p class="intro">點選景點編號，查看可以拍到的畫面與周邊用餐選擇。餐廳連結會另開 Google 地圖。</p>
+  <main>
+    <p class="club">🎄 富山柔道會・聖誕派對</p>
+    <h1>以訛傳訛</h1>
+    <p class="intro">揀分類，再撳初級或者高級抽題。</p>
 
-<div class="tools" aria-label="景點篩選">
-<button class="filter active" data-filter="all">全部景點</button>
-<button class="filter" data-filter="fuji">富士山取景</button>
-<button class="filter" data-filter="autumn">紅葉主題</button>
-<button class="filter" id="reset">顯示全部範圍</button>
-</div>
-<div id="map" aria-label="河口湖拍照景點地圖"></div>
-<p class="status" id="status" role="status">正在載入地圖；下方景點與餐廳連結可直接使用。</p>
-<p class="legend">綠色：富士山取景景點｜橙色：紅葉迴廊｜紫色：富士吉田市景點。餐廳列在景點資訊內，未另設定位標記。</p>
-<div class="grid" id="cards"></div>
+    <div class="picker">
+      <label for="category">題目分類</label>
+      <select id="category">
+        <option value="all">🎲 全部分類</option>
+      </select>
+    </div>
 
-<footer>
-標記是景點概略位置，不代表精確入口、停車場或拍攝站位。<br>
-④標示纜車山腳乘車處，主要觀景位置在山上；⑦標示忠靈塔附近，須步行上山。<br>
-櫻花、花卉與紅葉依季節及當年生長狀況而異；富士山可見度取決於天氣，倒影亦需湖面平靜。<br>
-餐廳未標示步行分鐘，請開啟地圖依實際出發點確認路線；營業時間與菜單以店方公告為準。<br>
-若底圖無法載入，請直接使用各卡片的 Google 地圖連結。
-</footer>
-</main>
+    <section id="card" class="card" aria-live="polite" aria-atomic="true">
+      <p id="badge" class="badge">準備好未？</p>
+      <p id="question" class="question">撳初級或高級開始</p>
+    </section>
 
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const places=[
-{
-id:1,name:"大石公園",query:"大石公園 河口湖",
-lat:35.52306,lng:138.74615,fuji:true,type:"",
-label:"富士山＋湖景＋季節花卉",
-photo:"以花卉作前景，搭配河口湖與富士山；適合風景照、旅行人像。",
-tip:"花卉依季節而異，並非全年都有相同花海。",
-foods:[
-{name:"BRAND NEW DAY COFFEE",query:"BRAND NEW DAY COFFEE 富士大石ハナテラス",text:"富士大石 Hana Terrace 內的咖啡店；露台可欣賞富士山。"},
-{name:"葡萄屋 kofu ハナテラス café",query:"葡萄屋kofu ハナテラスcafé",text:"同在 Hana Terrace 內，主打山梨水果加工品及甜點；適合下午茶。"}
-]
-},
-{
-id:2,name:"產屋崎（產屋ヶ崎）",query:"産屋ヶ崎 河口湖",
-lat:35.5147,lng:138.7697,fuji:true,type:"",
-label:"富士山＋湖面；春季櫻花",
-photo:"拍攝富士山與湖景；天氣配合、湖面平靜時有機會拍到逆富士倒影。",
-tip:"春季可加入櫻花；倒影不是每次都能看到。",
-foods:[
-{name:"食事處 湖波（こなみ）",query:"食事処 湖波 河口湖 浅川367-1",text:"東岸淺川地區，提供餺飥、蕎麥麵、定食與魚料理。可接續東岸行程，不是在岬角內。"}
-]
-},
-{
-id:3,name:"長崎公園",query:"長崎公園 河口湖",
-lat:35.52116,lng:138.75746,fuji:true,type:"",
-label:"富士山稜線＋自然湖岸",
-photo:"拍富士山延伸至山麓的稜線、開闊湖景；春季可拍櫻花與富士山。",
-tip:"沿岬角尋找構圖，注意狹窄步道與其他遊客。",
-foods:[
-{name:"もみじ亭",query:"もみじ亭 河口湖 河口3067-1",text:"北岸一帶的用餐選擇；味噌餺飥、忍野蕎麥麵。需另行前往，非公園內餐廳。"}
-]
-},
-{
-id:4,name:"富士山全景纜車",query:"河口湖 富士山パノラマロープウェイ 河口湖畔駅",
-lat:35.5038,lng:138.7729,fuji:true,type:"",
-label:"山上拍富士山；高處拍河口湖",
-photo:"從山上展望區拍富士山與山麓；往不同方向取景，可拍河口湖全景。",
-tip:"此標記是山腳乘車處，不是山上展望台。",
-foods:[
-{name:"天上山 河口湖莊",query:"天上山 河口湖荘",text:"可安排在纜車上山前後用餐，提供山梨名物餺飥。"}
-]
-},
-{
-id:5,name:"紅葉迴廊",query:"河口湖 もみじ回廊",
-lat:35.5265,lng:138.7618,fuji:false,type:"autumn",
-label:"紅葉隧道＋落葉河道＋季節點燈",
-photo:"拍楓葉覆蓋的河道、樹冠隧道及秋季人像；祭典期間可拍夜間點燈。",
-tip:"以紅葉為主，不把迴廊內當作開闊富士山全景點。點燈依活動公告。",
-foods:[
-{name:"もみじ亭",query:"もみじ亭 河口湖 河口3067-1",text:"北岸餺飥與蕎麥麵餐廳，可與紅葉散策一起安排。"}
-]
-},
-{
-id:6,name:"音樂與森林美術館",query:"河口湖 音楽と森の美術館",
-lat:35.52242,lng:138.76871,fuji:true,type:"",
-label:"歐式庭園＋建築；晴天加入富士山",
-photo:"拍庭園、歐式建築與浪漫人像；晴朗時可選擇富士山入鏡的角度。",
-tip:"不是園內每個位置都能看到富士山。",
-foods:[
-{name:"森のレストラン",query:"河口湖 音楽と森の美術館 森のレストラン",text:"館內餐廳，提供西式午餐與甜點，露台可欣賞富士山。需一併考慮美術館入館費。"}
-]
-},
-{
-id:7,name:"新倉山淺間公園",query:"新倉山浅間公園 忠霊塔",
-lat:35.5012,lng:138.8014,fuji:true,type:"extra",
-label:"五重塔＋富士山＋市街",
-photo:"前往展望平台，拍攝忠靈塔、富士山及富士吉田市街；春季可加入櫻花。",
-tip:"位於富士吉田市，不在河口湖湖畔；經典角度需步行上山。",
-foods:[
-{name:"富士の食事処 白米",query:"富士の食事処 白米 富士吉田",text:"日式御膳。位於公園山腳入口附近，不是山上展望平台旁。"}
-]
-}
-];
+    <div class="buttons">
+      <button type="button" data-level="beginner">
+        <strong>初級</strong>
+        <small>小一或以下</small>
+      </button>
+      <button type="button" data-level="advanced">
+        <strong>高級</strong>
+        <small>中學生</small>
+      </button>
+    </div>
 
-const mapUrl=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
-const cards=document.getElementById("cards");
-const statusEl=document.getElementById("status");
-let map=null;
-const markers={};
-let currentFilter="all";
+    <p class="hint">🤫 只畀隊長睇題目，其他組員唔好偷睇！</p>
+  </main>
 
-function matches(p){
-return currentFilter==="all"||
-(currentFilter==="fuji"&&p.fuji)||
-(currentFilter==="autumn"&&p.id===5);
-}
-function focusPlace(p){
-if(map&&markers[p.id]){
-map.setView([p.lat,p.lng],15);
-markers[p.id].openPopup();
-document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
-}else{
-statusEl.textContent="互動地圖未載入，請使用景點或餐廳的 Google 地圖連結。";
-}
-}
-function drawCards(){
-cards.innerHTML="";
-places.filter(matches).forEach(p=>{
-const article=document.createElement("article");
-article.className="card "+p.type;
-article.innerHTML=`
-<div class="cardtop">
-<span class="badge">${p.id}</span>
-<div>
-<button class="title">${p.name}</button>
-<div class="label">${p.label}</div>
-</div>
-</div>
-<div class="section"><strong>可以拍到：</strong>${p.photo}</div>
-<div class="section"><strong>拍攝提醒：</strong>${p.tip}</div>
-<a class="spotlink" href="${mapUrl(p.query)}" target="_blank" rel="noopener noreferrer">景點 Google 地圖 ↗</a>
-<div class="food">
-<div class="foodhead">附近／順路用餐</div>
-${p.foods.map(f=>`
-<div class="fooditem">
-<a href="${mapUrl(f.query)}" target="_blank" rel="noopener noreferrer">${f.name} ↗</a>
-<p>${f.text}</p>
-</div>`).join("")}
-</div>`;
-article.querySelector(".title").onclick=()=>focusPlace(p);
-cards.appendChild(article);
-});
-}
-function fitVisible(){
-if(!map)return;
-const visible=places.filter(matches);
-if(visible.length===1){
-map.setView([visible[0].lat,visible[0].lng],15);
-}else{
-map.fitBounds(visible.map(p=>[p.lat,p.lng]),{padding:[35,35]});
-}
-}
-function updateMap(){
-if(!map)return;
-places.forEach(p=>{
-const marker=markers[p.id];
-if(matches(p)){
-if(!map.hasLayer(marker))marker.addTo(map);
-}else if(map.hasLayer(marker)){
-map.removeLayer(marker);
-}
-});
-fitVisible();
-}
-document.querySelectorAll("[data-filter]").forEach(button=>{
-button.onclick=()=>{
-currentFilter=button.dataset.filter;
-document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));
-drawCards();
-updateMap();
-};
-});
-document.getElementById("reset").onclick=()=>{
-currentFilter="all";
-document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
-drawCards();
-updateMap();
-};
-drawCards();
+  <script>
+    const categories = {
+      daily: {
+        label: "🏠 生活情境",
+        beginner: [
+          "落雨擔遮",
+          "起身刷牙",
+          "搭車瞓著",
+          "買雪糕",
+          "鞋帶鬆咗",
+          "食麵太熱",
+          "去圖書館睇書",
+          "抱住公仔瞓覺",
+          "唔小心打翻杯水",
+          "見到曱甴嚇一跳"
+        ],
+        advanced: [
+          "出門先發現冇帶鎖匙",
+          "等巴士，巴士突然開走",
+          "手機冇電，周圍搵叉電線",
+          "超市買嘢，排錯隊",
+          "想打開樽蓋，但扭唔開",
+          "食火鍋，辣到搵水飲",
+          "偷偷自拍，畀人發現",
+          "落大雨，把遮吹到反轉",
+          "拎住幾袋嘢，騰唔出手開門",
+          "趕住出門，着錯鞋"
+        ]
+      },
+      school: {
+        label: "🎒 校園日常",
+        beginner: [
+          "舉手答問題",
+          "用擦膠擦字",
+          "打開書包搵鉛筆",
+          "排隊洗手",
+          "用間尺畫直線"
+        ],
+        advanced: [
+          "上堂打瞌睡，突然畀老師點名",
+          "揭開筆袋，先發現冇帶筆",
+          "寫寫吓，鉛筆芯斷咗",
+          "見到考試題目，即刻抓頭",
+          "派卷嗰陣，遮住自己個分數"
+        ]
+      },
+      sports: {
+        label: "🥋 運動與柔道",
+        beginner: [
+          "射籃球",
+          "踢足球",
+          "跳繩",
+          "柔道選手鞠躬",
+          "跑步衝線"
+        ],
+        advanced: [
+          "綁柔道腰帶",
+          "守龍門撲救",
+          "打羽毛球扣殺",
+          "舉重比賽",
+          "射籃唔入，抱住個頭"
+        ]
+      },
+      shows: {
+        label: "🎭 表演娛樂",
+        beginner: [
+          "小丑扭氣球",
+          "唱歌表演",
+          "跳芭蕾舞",
+          "敲大鼓",
+          "扮機械人跳舞"
+        ],
+        advanced: [
+          "雜技表演",
+          "魔術師變出兔仔",
+          "時裝表演行天橋",
+          "指揮樂隊",
+          "拉小提琴表演"
+        ]
+      },
+      christmas: {
+        label: "🎄 聖誕派對",
+        beginner: [
+          "拆聖誕禮物",
+          "馴鹿打噴嚏",
+          "雪人戴帽",
+          "聖誕老人揹禮物袋",
+          "聖誕樹掛星星"
+        ],
+        advanced: [
+          "聖誕老人卡喺煙囪",
+          "包禮物，膠紙黐住隻手",
+          "拆禮物，收到一對臭襪",
+          "掛聖誕燈，條燈線打晒結",
+          "幫雪人裝返個紅蘿蔔鼻"
+        ]
+      }
+    };
 
-if(typeof L!=="undefined"){
-map=L.map("map",{scrollWheelZoom:false});
-const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-maxZoom:19,
-attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
-}).addTo(map);
-tiles.on("load",()=>statusEl.textContent="點擊編號查看拍攝內容與餐廳；用 ＋／－ 縮放地圖。");
-tiles.on("tileerror",()=>statusEl.textContent="部分底圖可能被預覽環境阻擋；下方 Google 地圖連結仍可使用。");
-places.forEach(p=>{
-const icon=L.divIcon({
-className:"marker "+p.type,
-html:String(p.id),
-iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-18]
-});
-const popup=`
-<div class="pop">
-<h3>${p.id}. ${p.name}</h3>
-<p><strong>拍什麼：</strong>${p.photo}</p>
-<p><strong>提醒：</strong>${p.tip}</p>
-<div class="rest"><strong>附近／順路用餐</strong>
-${p.foods.map(f=>`<p><a href="${mapUrl(f.query)}" target="_blank" rel="noopener noreferrer">${f.name} ↗</a><br>${f.text}</p>`).join("")}
-</div>
-<a href="${mapUrl(p.query)}" target="_blank" rel="noopener noreferrer">開啟景點 Google 地圖 ↗</a>
-</div>`;
-markers[p.id]=L.marker([p.lat,p.lng],{icon,title:p.name})
-.bindPopup(popup,{maxWidth:310,maxHeight:330})
-.addTo(map);
-});
-fitVisible();
-}else{
-document.getElementById("map").style.display="none";
-statusEl.textContent="互動地圖未能載入，請使用下方景點與餐廳的 Google 地圖連結。";
-}
-</script>
+    const levels = { beginner: "初級", advanced: "高級" };
+    const used = { beginner: new Set(), advanced: new Set() };
+    const last = { beginner: null, advanced: null };
+
+    const categorySelect = document.getElementById("category");
+    const card = document.getElementById("card");
+    const badge = document.getElementById("badge");
+    const question = document.getElementById("question");
+
+    for (const [key, category] of Object.entries(categories)) {
+      categorySelect.add(new Option(category.label, key));
+    }
+
+    function draw(level) {
+      const selected = categorySelect.value;
+      const keys = selected === "all" ? Object.keys(categories) : [selected];
+      const pool = keys.flatMap(key =>
+        categories[key][level].map((text, index) => ({
+          id: `${key}-${index}`,
+          text,
+          category: categories[key].label
+        }))
+      );
+
+      let available = pool.filter(topic => !used[level].has(topic.id));
+
+      // 目前範圍抽晒先重新開放；其他分類嘅紀錄照保留。
+      if (available.length === 0) {
+        pool.forEach(topic => used[level].delete(topic.id));
+        available = pool.filter(topic => topic.id !== last[level]);
+        if (available.length === 0) available = pool;
+      }
+
+      const topic = available[Math.floor(Math.random() * available.length)];
+      used[level].add(topic.id);
+      last[level] = topic.id;
+
+      card.dataset.level = level;
+      badge.textContent = `${levels[level]} · ${topic.category}`;
+      question.textContent = topic.text;
+    }
+
+    document.querySelectorAll("button[data-level]").forEach(button => {
+      button.addEventListener("click", () => draw(button.dataset.level));
+    });
+
+    categorySelect.addEventListener("change", () => {
+      delete card.dataset.level;
+      badge.textContent = categorySelect.options[categorySelect.selectedIndex].text;
+      question.textContent = "撳初級或高級抽題";
+    });
+  </script>
 </body>
 </html>
